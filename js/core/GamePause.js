@@ -171,7 +171,7 @@ window.GamePause = {
         window.addEventListener('pagehide',automatic);
         for (const type of ['pointerdown','pointermove','pointerup','touchstart','touchmove','touchend','click','keydown']) {
             document.addEventListener(type,event=>{
-                if (!this.paused || document.getElementById('game-pause-overlay').contains(event.target)) return;
+                if (!this.paused || document.getElementById('game-pause-overlay').contains(event.target) || document.getElementById('fullscreen-toggle')?.contains(event.target)) return;
                 event.preventDefault();event.stopImmediatePropagation();
             },{capture:true,passive:false});
         }
