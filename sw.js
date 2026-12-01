@@ -1,9 +1,11 @@
 // 首頁只預存程式；圖片與字型在實際使用後快取，音樂／影片按需載入。
-const CACHE_NAME = 'game-v99';
+const CACHE_NAME = 'game-v100-fullscreen';
 const urlsToCache = [
   "/GAME/",
   "/GAME/index.html",
   "/GAME/style.css",
+  "/GAME/css/fullscreen-control.css",
+  "/GAME/js/core/FullscreenControl.js",
   "/GAME/css/game-ui.css",
   "/GAME/css/world-switch.css",
   "/GAME/css/challenge-scenes.css",

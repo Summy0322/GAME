@@ -1,0 +1,50 @@
+/* 獨立於 16:9 舞台，不覆蓋遊戲資訊或改變觸控座標。 */
+body { padding-right: calc(var(--safe-right) + var(--screen-control-space, 0px)); }
+#game-wrapper { --available-width: calc(100vw - var(--safe-left) - var(--safe-right) - var(--screen-control-space, 0px)); }
+#fullscreen-toggle {
+    position: fixed;
+    top: calc(var(--safe-top) + 8px);
+    right: calc(var(--safe-right) + 8px);
+    z-index: 50000;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    margin: 0;
+    padding: 10px;
+    border: 1px solid #f5e9d035;
+    border-radius: 13px;
+    background: #18252cdb;
+    color: #f7efdF;
+    box-shadow: 0 3px 12px #0003;
+    touch-action: manipulation;
+    cursor: pointer;
+}
+#fullscreen-toggle:hover { background: #34444c; }
+#fullscreen-toggle:active { background: #485963; }
+#fullscreen-toggle:focus-visible { outline: 2px solid #f7dfad; outline-offset: 2px; }
+#fullscreen-toggle:disabled { opacity: .6; }
+#fullscreen-toggle svg { display: block; width: 24px; height: 24px; pointer-events: none; }
+#fullscreen-toggle .fullscreen-collapse,
+#fullscreen-toggle[aria-pressed="true"] .fullscreen-expand { display: none; }
+#fullscreen-toggle[aria-pressed="true"] .fullscreen-collapse { display: block; }
+#fullscreen-notice {
+    position: fixed;
+    z-index: 50001;
+    top: calc(var(--safe-top) + 60px);
+    right: calc(var(--safe-right) + 8px);
+    box-sizing: border-box;
+    max-width: min(320px, calc(100vw - var(--safe-left) - var(--safe-right) - 16px));
+    margin: 0;
+    padding: 10px 14px;
+    border: 1px solid #f5e9d035;
+    border-radius: 12px;
+    background: #18252cf2;
+    color: #f7efdf;
+    font-size: 14px;
+    line-height: 1.6;
+    pointer-events: none;
+}
+#fullscreen-notice[hidden] { display: none; }
