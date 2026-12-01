@@ -27,16 +27,11 @@ window.FullscreenControl = {
         this.layout();
     },
     layout() {
-        const root = document.documentElement, style = getComputedStyle(document.body);
-        const left = parseFloat(style.paddingLeft) || 0, top = parseFloat(style.paddingTop) || 0;
-        const right = parseFloat(getComputedStyle(this.button).right) || 8;
-        const bottom = parseFloat(style.paddingBottom) || 0;
-        const width = root.clientWidth - left - Math.max(0, right - 8);
-        const height = window.innerHeight - top - bottom;
-        const stageWidth = Math.min(width, height * 16 / 9), stageHeight = stageWidth * 9 / 16;
-        // 優先利用原有黑邊；接近 16:9 時才預留按鈕位置。
-        const needsRail = (width - stageWidth) / 2 < 56 && (height - stageHeight) / 2 < 56;
-        root.style.setProperty('--screen-control-space', needsRail ? '56px' : '0px');
+        const stage = document.getElementById('game-wrapper');
+        if (!stage) return;
+        const game = stage.getBoundingClientRect(), button = this.button.getBoundingClientRect();
+        const overlaps = button.left < game.right && button.right > game.left && button.top < game.bottom && button.bottom > game.top;
+        document.documentElement.classList.toggle('fullscreen-over-stage', overlaps);
     },
     showNotice(message) {
         clearTimeout(this.noticeTimer);
