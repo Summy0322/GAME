@@ -1,6 +1,4 @@
-/* 獨立於 16:9 舞台，不覆蓋遊戲資訊或改變觸控座標。 */
-body { padding-right: calc(var(--safe-right) + var(--screen-control-space, 0px)); }
-#game-wrapper { --available-width: calc(100vw - var(--safe-left) - var(--safe-right) - var(--screen-control-space, 0px)); }
+/* 浮在最大化的舞台上；不為按鈕縮小舞台或改變觸控座標。 */
 #fullscreen-toggle {
     position: fixed;
     top: calc(var(--safe-top) + 8px);
@@ -14,19 +12,19 @@ body { padding-right: calc(var(--safe-right) + var(--screen-control-space, 0px))
     min-height: 44px;
     margin: 0;
     padding: 10px;
-    border: 1px solid #f5e9d035;
-    border-radius: 13px;
-    background: #18252cdb;
-    color: #f7efdF;
-    box-shadow: 0 3px 12px #0003;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: #fff;
+    box-shadow: none;
     touch-action: manipulation;
     cursor: pointer;
 }
-#fullscreen-toggle:hover { background: #34444c; }
-#fullscreen-toggle:active { background: #485963; }
-#fullscreen-toggle:focus-visible { outline: 2px solid #f7dfad; outline-offset: 2px; }
+#fullscreen-toggle:hover { background: transparent; opacity: .8; }
+#fullscreen-toggle:active { background: transparent; opacity: .6; }
+#fullscreen-toggle:focus-visible { outline: 2px solid #fff; outline-offset: 0; }
 #fullscreen-toggle:disabled { opacity: .6; }
-#fullscreen-toggle svg { display: block; width: 24px; height: 24px; pointer-events: none; }
+#fullscreen-toggle svg { display: block; width: 24px; height: 24px; pointer-events: none; filter: drop-shadow(0 1px 2px #000b); }
 #fullscreen-toggle .fullscreen-collapse,
 #fullscreen-toggle[aria-pressed="true"] .fullscreen-expand { display: none; }
 #fullscreen-toggle[aria-pressed="true"] .fullscreen-collapse { display: block; }
@@ -48,3 +46,13 @@ body { padding-right: calc(var(--safe-right) + var(--screen-control-space, 0px))
     pointer-events: none;
 }
 #fullscreen-notice[hidden] { display: none; }
+
+/* 黑邊放不下按鈕時，只讓右上資訊讓出一個按鈕的寬度。
+   不移動場景、卡牌或投射物，也不壓縮整個遊玩區。 */
+.fullscreen-over-stage #world-switch { right: calc(2.5% + 48px); }
+.fullscreen-over-stage .defense-status-panel,
+.fullscreen-over-stage .endless-wave-card { right: calc(2% + 48px) !important; }
+.fullscreen-over-stage .collection-items-bar { right: calc(2vh + 48px) !important; }
+.fullscreen-over-stage .collection-money-display { right: calc(67vh + 48px) !important; }
+.fullscreen-over-stage .memory-top-bar,
+.fullscreen-over-stage .memory-challenge-hud { padding-right: 48px !important; }
