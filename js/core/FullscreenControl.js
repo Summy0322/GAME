@@ -13,6 +13,11 @@ window.FullscreenControl = {
         for (const name of ['fullscreenchange', 'webkitfullscreenchange']) document.addEventListener(name, () => this.sync());
         window.addEventListener('resize', () => this.layout());
         window.visualViewport?.addEventListener('resize', () => this.layout());
+        window.visualViewport?.addEventListener('scroll', () => this.layout());
+        window.addEventListener('orientationchange', () => this.settleLayout());
+        window.screen.orientation?.addEventListener?.('change', () => this.settleLayout());
+        window.addEventListener('pageshow', () => this.settleLayout());
+        document.addEventListener('visibilitychange', () => { if (!document.hidden) this.settleLayout(); });
         this.sync();
     },
     sync() {
@@ -24,9 +29,34 @@ window.FullscreenControl = {
         this.button.title = active ? '離開全螢幕' : '進入全螢幕';
         if (!active) this.unlock();
         else if (entered) void this.landscape();
+        this.settleLayout();
+    },
+    settleLayout() {
+        // 全螢幕、系統橫向鎖定與工具列收起可能分幾步才完成。
+        // 每次都讀取當下尺寸，並只在轉換後短暫補查，不持續輪詢。
+        for (const timer of this.layoutTimers || []) clearTimeout(timer);
         this.layout();
+        this.layoutTimers = [80, 250, 600, 1200].map(delay => setTimeout(() => this.layout(), delay));
     },
     layout() {
+        const viewport = window.visualViewport;
+        const positive = values => values.filter(value => Number.isFinite(value) && value > 0);
+        const widths = positive([window.innerWidth, viewport?.width]);
+        const heights = positive([window.innerHeight, viewport?.height]);
+        if (!widths.length || !heights.length) return;
+        // 工具列／轉向時，layout viewport 和實際看得見的區域未必同步。
+        // 取兩者都容得下的範圍，避免暫時較大的高度把底部推出畫面。
+        const root = document.documentElement;
+        const dimensions = {
+            '--viewport-width': Math.min(...widths),
+            '--viewport-height': Math.min(...heights),
+            '--viewport-left': Math.max(0, viewport?.offsetLeft || 0),
+            '--viewport-top': Math.max(0, viewport?.offsetTop || 0)
+        };
+        for (const [name, value] of Object.entries(dimensions)) {
+            const pixels = `${value}px`;
+            if (root.style.getPropertyValue(name) !== pixels) root.style.setProperty(name, pixels);
+        }
         const stage = document.getElementById('game-wrapper');
         if (!stage) return;
         const game = stage.getBoundingClientRect(), button = this.button.getBoundingClientRect();
@@ -61,6 +91,8 @@ window.FullscreenControl = {
                 this.orientationOwned = false;
                 if (this.element() && window.innerHeight > window.innerWidth) this.showNotice('已進入全螢幕，請將手機橫放。');
             }
+        } finally {
+            this.settleLayout();
         }
     },
     async toggle() {
