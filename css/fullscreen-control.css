@@ -1,8 +1,8 @@
 /* 浮在最大化的舞台上；不為按鈕縮小舞台或改變觸控座標。 */
 #fullscreen-toggle {
     position: fixed;
-    top: calc(var(--safe-top) + 8px);
-    right: calc(var(--safe-right) + 8px);
+    top: calc(var(--viewport-top, 0px) + var(--safe-top) + 8px);
+    right: calc(100vw - var(--viewport-left, 0px) - var(--viewport-width, 100vw) + var(--safe-right) + 8px);
     z-index: 50000;
     display: grid;
     place-items: center;
@@ -31,10 +31,10 @@
 #fullscreen-notice {
     position: fixed;
     z-index: 50001;
-    top: calc(var(--safe-top) + 60px);
-    right: calc(var(--safe-right) + 8px);
+    top: calc(var(--viewport-top, 0px) + var(--safe-top) + 60px);
+    right: calc(100vw - var(--viewport-left, 0px) - var(--viewport-width, 100vw) + var(--safe-right) + 8px);
     box-sizing: border-box;
-    max-width: min(320px, calc(100vw - var(--safe-left) - var(--safe-right) - 16px));
+    max-width: min(320px, calc(var(--viewport-width, 100vw) - var(--safe-left) - var(--safe-right) - 16px));
     margin: 0;
     padding: 10px 14px;
     border: 1px solid #f5e9d035;

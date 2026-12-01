@@ -14,9 +14,12 @@ html {
 
 body {
     box-sizing: border-box;
-    width: 100%;
+    position: fixed;
+    left: var(--viewport-left, 0px);
+    top: var(--viewport-top, 0px);
+    width: var(--viewport-width, 100vw);
     height: 100vh;
-    height: 100dvh;
+    height: var(--viewport-height, 100dvh);
     padding: var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left);
     display: flex;
     justify-content: center;
@@ -25,8 +28,8 @@ body {
 }
 
 #game-wrapper {
-    --available-width: calc(100vw - var(--safe-left) - var(--safe-right));
-    --available-height: calc(100vh - var(--safe-top) - var(--safe-bottom));
+    --available-width: calc(var(--viewport-width, 100vw) - var(--safe-left) - var(--safe-right));
+    --available-height: calc(var(--viewport-height, 100vh) - var(--safe-top) - var(--safe-bottom));
     width: min(var(--available-width), calc(var(--available-height) * 16 / 9));
     height: min(var(--available-height), calc(var(--available-width) * 9 / 16));
     flex: none;
@@ -36,7 +39,7 @@ body {
 
 @supports (height: 100dvh) {
     #game-wrapper {
-        --available-height: calc(100dvh - var(--safe-top) - var(--safe-bottom));
+        --available-height: calc(var(--viewport-height, 100dvh) - var(--safe-top) - var(--safe-bottom));
     }
 }
 
